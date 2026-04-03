@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Camera } from 'lucide-react';
+import { Menu, X, Camera, Sun, Moon } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useTheme } from '../context/ThemeContext';
 
 const NAV_LINKS = [
   { name: 'Home', href: '#home' },
@@ -15,6 +16,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,7 +40,7 @@ export function Navbar() {
       className={cn(
         'fixed top-0 left-0 w-full z-50 transition-all duration-300',
         isScrolled
-          ? 'bg-black/80 backdrop-blur-md py-4 border-b border-white/10'
+          ? 'bg-white/80 dark:bg-black/80 backdrop-blur-md py-4 border-b border-black/5 dark:border-white/10'
           : 'bg-transparent py-6'
       )}
     >
@@ -46,11 +48,11 @@ export function Navbar() {
         <a
           href="#home"
           onClick={(e) => scrollToSection(e, '#home')}
-          className="flex items-center gap-2 text-white font-serif text-2xl tracking-tighter group"
+          className="flex items-center gap-2 text-black dark:text-white font-serif text-2xl tracking-tighter group"
         >
           <Camera className="w-8 h-8 text-amber-500 group-hover:scale-110 transition-transform" />
-          <span className="font-bold">SHIVAM</span>
-          <span className="font-light text-amber-500">SHARMA</span>
+          <span className="font-bold uppercase tracking-tighter">SHIVAM</span>
+          <span className="font-light text-amber-500 uppercase tracking-tighter">SHARMA</span>
         </a>
 
         {/* Desktop Links */}
@@ -60,11 +62,20 @@ export function Navbar() {
               key={link.name}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
-              className="text-sm font-medium text-gray-300 hover:text-amber-500 transition-colors uppercase tracking-widest"
+              className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-amber-500 dark:hover:text-amber-500 transition-colors uppercase tracking-widest"
             >
               {link.name}
             </a>
           ))}
+          
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-black dark:text-white"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+
           <a
             href="#contact"
             onClick={(e) => scrollToSection(e, '#contact')}
@@ -75,12 +86,20 @@ export function Navbar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden text-white p-2"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-black dark:text-white"
+          >
+            {theme === 'dark' ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
+          </button>
+          <button
+            className="text-black dark:text-white p-2"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -90,7 +109,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 md:hidden"
+            className="absolute top-full left-0 w-full bg-white/95 dark:bg-black/95 backdrop-blur-xl border-b border-black/5 dark:border-white/10 md:hidden"
           >
             <div className="flex flex-col items-center py-8 gap-6">
               {NAV_LINKS.map((link) => (
@@ -98,7 +117,7 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-lg font-medium text-gray-300 hover:text-amber-500 transition-colors uppercase tracking-widest"
+                  className="text-lg font-medium text-gray-600 dark:text-gray-300 hover:text-amber-500 transition-colors uppercase tracking-widest"
                 >
                   {link.name}
                 </a>

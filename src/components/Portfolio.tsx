@@ -16,7 +16,7 @@ export function Portfolio() {
   );
 
   return (
-    <section id="portfolio" className="py-24 bg-black relative">
+    <section id="portfolio" className="py-24 bg-white dark:bg-black relative transition-colors duration-500">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <motion.span
@@ -32,7 +32,7 @@ export function Portfolio() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-serif font-bold text-white mb-12"
+            className="text-4xl md:text-6xl font-serif font-bold text-black dark:text-white mb-12"
           >
             Timeless <span className="text-amber-500">Masterpieces</span>
           </motion.h2>
@@ -47,7 +47,7 @@ export function Portfolio() {
                   'px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all',
                   activeCategory === category
                     ? 'bg-amber-600 text-white shadow-lg shadow-amber-900/20'
-                    : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+                    : 'bg-black/5 dark:bg-white/5 text-gray-500 dark:text-gray-400 hover:bg-black/10 dark:hover:bg-white/10 hover:text-black dark:hover:text-white'
                 )}
               >
                 {category}
@@ -102,7 +102,7 @@ export function Portfolio() {
 
         {/* View More Button */}
         <div className="mt-16 text-center">
-          <button className="border border-white/20 hover:border-amber-500 text-white px-10 py-4 rounded-full text-lg font-bold transition-all hover:text-amber-500">
+          <button className="border border-black/20 dark:border-white/20 hover:border-amber-500 text-black dark:text-white px-10 py-4 rounded-full text-lg font-bold transition-all hover:text-amber-500">
             LOAD MORE STORIES
           </button>
         </div>

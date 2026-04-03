@@ -4,7 +4,7 @@ import { TESTIMONIALS } from '../constants';
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 bg-black relative">
+    <section id="testimonials" className="py-24 bg-white dark:bg-black relative transition-colors duration-500">
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
           <motion.span
@@ -20,7 +20,7 @@ export function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-serif font-bold text-white mb-6"
+            className="text-4xl md:text-6xl font-serif font-bold text-black dark:text-white mb-6"
           >
             What They <span className="text-amber-500">Say</span>
           </motion.h2>
@@ -34,9 +34,9 @@ export function Testimonials() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="relative bg-white/5 backdrop-blur-sm p-12 rounded-3xl border border-white/10 group hover:border-amber-500/30 transition-all duration-500"
+              className="relative bg-black/5 dark:bg-white/5 backdrop-blur-sm p-12 rounded-3xl border border-black/5 dark:border-white/10 group hover:border-amber-500/30 transition-all duration-500"
             >
-              <Quote className="absolute top-8 right-8 w-12 h-12 text-amber-500/20 group-hover:text-amber-500 transition-colors duration-500" />
+              <Quote className="absolute top-8 right-8 w-12 h-12 text-amber-500/10 dark:text-amber-500/20 group-hover:text-amber-500 transition-colors duration-500" />
               
               <div className="flex gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((s) => (
@@ -44,7 +44,7 @@ export function Testimonials() {
                 ))}
               </div>
 
-              <p className="text-xl text-gray-300 italic mb-8 leading-relaxed font-light">
+              <p className="text-xl text-gray-600 dark:text-gray-300 italic mb-8 leading-relaxed font-light">
                 "{testimonial.content}"
               </p>
 
@@ -58,7 +58,7 @@ export function Testimonials() {
                   />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-lg">{testimonial.name}</h4>
+                  <h4 className="text-black dark:text-white font-bold text-lg">{testimonial.name}</h4>
                   <span className="text-amber-500 text-sm font-medium uppercase tracking-widest">
                     {testimonial.role}
                   </span>

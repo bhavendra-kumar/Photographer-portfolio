@@ -4,7 +4,7 @@ import { BLOG_POSTS } from '../constants';
 
 export function Blog() {
   return (
-    <section id="blog" className="py-24 bg-black relative">
+    <section id="blog" className="py-24 bg-white dark:bg-black relative transition-colors duration-500">
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
           <motion.span
@@ -20,7 +20,7 @@ export function Blog() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-serif font-bold text-white mb-6"
+            className="text-4xl md:text-6xl font-serif font-bold text-black dark:text-white mb-6"
           >
             Insights & <span className="text-amber-500">Inspiration</span>
           </motion.h2>
@@ -59,14 +59,14 @@ export function Blog() {
                 </div>
               </div>
 
-              <h3 className="text-3xl font-serif font-bold text-white mb-4 group-hover:text-amber-500 transition-colors duration-300">
+              <h3 className="text-3xl font-serif font-bold text-black dark:text-white mb-4 group-hover:text-amber-500 transition-colors duration-300">
                 {post.title}
               </h3>
-              <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-400 text-lg mb-8 leading-relaxed">
                 {post.excerpt}
               </p>
 
-              <button className="flex items-center gap-3 text-white font-bold uppercase tracking-widest text-sm group-hover:gap-5 transition-all duration-300">
+              <button className="flex items-center gap-3 text-black dark:text-white font-bold uppercase tracking-widest text-sm group-hover:gap-5 transition-all duration-300">
                 READ STORY
                 <ArrowRight className="w-5 h-5 text-amber-500" />
               </button>
